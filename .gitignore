@@ -4,3 +4,5 @@
 
 ### ignore MacOS specific files ###
 .DS_Store
+dist
+node_modules

@@ -1,90 +1,90 @@
+# Naruto Shippuden Archive
 
+A free, open-source **Naruto and Naruto Shippuden character database**: bios, power ratings, jutsu, squads, clans, story arcs and nine browser games, built with React, TypeScript, Vite and Tailwind CSS.
 
-Hacktoberfest, in its 10th year, is a month-long celebration of open source software run by DigitalOcean. It is a great opportunity for everyone, from seasoned developers to students and code newbies, from technical writers to UX designers, to contribute to open source communities and develop your skills, with the perks of winning limited edition items. You can do this in a variety of ways:
+There is no doubt that most of our childhood was spent watching anime, especially Naruto. I started this repository for Hacktoberfest 2020 as a friendly place for first-time contributors to open their first pull request, and it has grown one character at a time since.
 
-* Prepare and share your project for collaboration
-* Contribute to the betterment of a project via pull requests
-* Organize an event
-* Mentor others
-* Donate directly to open source projects
+## What is inside
 
-<br>
-<br>
+- **145 characters** with bios, village, clan, techniques, connections and a power tier (S to D). Search them, filter heroes and villains, or view them as a grid, a list or a tier list.
+- **Teams and clans**: Team 7, Team 8, Team 10, Akatsuki, the Uchiha, the Hyuga and more, with rosters and a combined power profile.
+- **Jutsu index**: every technique by type and element, with who uses it.
+- **Story arcs**: Land of Waves to the Fourth Great Ninja War and Boruto, with the characters in each.
+- **Versus**: compare any two characters side by side.
+- **Nine games**: a "Which Naruto character are you?" quiz, trivia, a guessing game, hand seal memory, memory match, kunai toss, ramen rush and more.
 
+Everything is also published as plain data for programs and AI tools: `/llms.txt`, `/llms-full.txt`, `/data/characters.json`, `/data/techniques.json` and `/data/sagas.json`.
 
-# Naruto-Shippuden
-<img width="2295"  height="504" alt="series image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwallpapercave.com%2Fwp%2Fwp3170365.jpg&f=1&nofb=1">
+## Running it locally
 
-There is no doubt that most  of our childhood was spent watching anime, especially Naruto; we have seen and experienced it all. With Hacktoberfest 2025 coming up and being one of the people who would participate for the very first time, I decided to create this repository that's actually a very basic web-page that let the user view and add their favourite characters.
+You need Node.js 20 or newer.
 
-You can find all types of characters on https://www.giantbomb.com/naruto-uzumaki/3005-790/friends/ and on https://www.giantbomb.com/naruto-uzumaki/3005-790/enemies/
+```bash
+npm install
+npm run dev
+```
 
-# Contents of the Webpage
+Then open http://localhost:5173.
 
-1. index.html - Contains the content of the main/home page.
-2. index.css -  Contains the styling given to the  home page.
-3. about.html - Contains a little information about me.
+`npm run build` type-checks the project and writes a production build to `dist/`.
 
-# What can you contribute?
+## Project layout
 
-There is always something to contribute to a project, whether you are a novice or a veteran. In this project, you can add your favorite character as a card to the website! Or maybe you didn't like the line that you are reading right now and want to change that. Sure! Why not?
+```
+public/images/characters/   one .webp portrait per character
+public/images/hero/         cut-outs and backgrounds for the home page slider
+src/data/characters.json    every character profile (name, side, image, bio)
+src/data/profiles.ts        village, clan, techniques, connections and ratings for some characters
+src/data/ratings.ts         techniques and power ratings for everyone else
+src/data/teams.ts           squads, organizations and other groups (clans are built from profiles.ts)
+src/data/sagas.ts           the story arcs shown on /sagas, with the characters in each
+src/data/jutsu.ts           builds the /jutsu index from every character's techniques
+src/data/slides.ts          the characters featured in the home page slider
+src/pages/                  one file per route
+src/features/               page sections (home slider, character cards, ...)
+```
 
-# How can you contribute?
-To contribute in Hacktoberfest2025, checkout the given link and win hacktoberfest digital kits ...
-https://hacktoberfest.com/
+Built with React, TypeScript, Vite, Tailwind CSS, Motion and Lenis. Deployed on Vercel.
 
+## Adding a character
 
-And That's It!
-Follow these steps to make your very first Pull request.
+1. Find a portrait (roughly 3:4, at least 600px wide) and save it as `public/images/characters/<slug>.webp`. The slug is the name in lowercase with dashes, e.g. `rock-lee`.
+2. Add an entry to `src/data/characters.json`. Keep the list in alphabetical order:
 
-# But what if I don't know how to add cards? :(
+   ```json
+   {
+     "slug": "rock-lee",
+     "name": "Rock Lee",
+     "side": "hero",
+     "image": "/images/characters/rock-lee.webp",
+     "bio": [
+       "First paragraph about the character.",
+       "A second paragraph if you have more to say."
+     ]
+   }
+   ```
 
-Not everyone is aware of every tool present in the world no matter how easy or complex it is. It's also not necessary to know each and every tool out there. Use the code below to add your own card!
+   `side` is either `"hero"` or `"villain"`.
+3. Run `npm run dev`, check your character on `/characters`, and open a pull request.
 
-<b>Code -</b> 
+Everything beyond `characters.json` is optional. To give someone techniques, connections or a power profile, add them to `src/data/profiles.ts`. Squads live in `src/data/teams.ts`, where a member is matched to a character by name. Ratings are our own estimates out of 5, in the order ninjutsu, taijutsu, genjutsu, intellect, strength, speed, stamina, seals.
 
-                <!-- Hero [character name] card start-->
-                <div class="flip-card good">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h2 class="card-title">[name of character]</h2>
-                            <img data-src=[image-link] alt=[name of character] height="300px" width="300px" class="img_card">
-                        </div>
-                        <div class="flip-card-back">
-                            <p class="card-text">[Main description about character]</p>
-                            <p>[some more description about character]</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Hero [character name] card end-->
+Spotted a wrong fact or a typo in someone's bio? Fixing it is just as welcome.
 
-                  <!-- Villain [character name] card start-->
-                <div class="flip-card evil">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h2 class="card-title">[name of character]</h2>
-                            <img data-src=[image-link] alt=[name of character] height="300px" width="300px" class="img_card">
-                        </div>
-                        <div class="flip-card-back">
-                            <p class="card-text">[Main description about character]</p>
-                            <p>[some more description about character]</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Villain [character name] card end-->
+You can find more characters on [Giant Bomb's friends](https://www.giantbomb.com/naruto-uzumaki/3005-790/friends/) and [enemies](https://www.giantbomb.com/naruto-uzumaki/3005-790/enemies/) lists.
 
-NOTE: add image to the Images folder if not present already, and then provide the src in the img tag.
+## SEO and discoverability
 
-Copy this code and paste it into the index.html file to make your changes. Try and test it on your own system and then create a Pull request. You can adjust height of image of the character so that it will fit in the card.
+`npm run build` does more than bundle the app. After Vite finishes, `scripts/prerender.mjs` writes a real HTML file for every route, including one per character, each with its own title, description, canonical URL, social image, structured data (JSON-LD) and readable content. It also writes `sitemap.xml`, `robots.txt`, `llms.txt` and the JSON data files. The React app then takes over in the browser, so visitors still get the full interface.
 
+Page titles and descriptions live in `src/seo/meta.ts`. The prerendered page bodies and structured data are built in `src/seo/pages.ts`.
 
-# Congratulations!
+The site URL for canonical links and the sitemap is read from the `SITE_URL` environment variable. On Vercel it falls back to the project's production URL automatically, so you only need to set `SITE_URL` if you use a custom domain.
 
-Congratulation! You just made your first pull request, and if it gets merged, you can view it using the Link provided above!
-
-# Our Amazing Contributors ⭐
+## Contributors
 
 <a href="https://github.com/vikhyatsingh123/Naruto-Shippuden/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=vikhyatsingh123/Naruto-Shippuden" />
+  <img src="https://contrib.rocks/image?repo=vikhyatsingh123/Naruto-Shippuden" alt="Contributors" />
 </a>
 
+Naruto © Masashi Kishimoto / Shueisha. This is an unofficial fan project.
