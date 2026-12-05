@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0d0c0a;
+  --color-ink-2: #15130f;
+  --color-ink-3: #1f1c17;
+  --color-paper: #ede4d3;
+  --color-paper-2: #c9c0ae;
+  --color-mute: #8a8478;
+  --color-line: rgb(237 228 211 / 0.12);
+  --color-leaf: #e8590c;
+  --color-blood: #c4262e;
+
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
+  --font-brush: "Kalam", "Barlow", cursive;
+  --font-kanji: "Yuji Syuku", serif;
+
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --animate-drift-up: drift-up 60s linear infinite;
+  --animate-drift-down: drift-down 60s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes drift-up {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  @keyframes drift-down {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e8590c;
+}
+
+:root {
+  --nav-h: 4rem;
+  --nav-offset: var(--nav-h);
+  --accent: var(--color-leaf);
+  color-scheme: dark;
+  transition: --accent 0.8s ease;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --nav-h: 5rem;
+  }
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--color-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Kunai cursors. The tip sits at 5,5 so clicks land where the blade points. */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cursor-kunai: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-45 16 16)' stroke='%230d0c0a' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M16 1 20 9 16 19 12 9Z' fill='%23ede4d3'/%3E%3Crect x='13.5' y='19' width='5' height='2.5' fill='%23e8590c'/%3E%3Crect x='14.5' y='21.5' width='3' height='5' fill='%231f1c17'/%3E%3Ccircle cx='16' cy='28.5' r='2.6' fill='none' stroke='%23ede4d3' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 5 5, auto;
+    --cursor-kunai-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-45 16 16)' stroke='%230d0c0a' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M16 1 20 9 16 19 12 9Z' fill='%23e8590c'/%3E%3Crect x='13.5' y='19' width='5' height='2.5' fill='%23ede4d3'/%3E%3Crect x='14.5' y='21.5' width='3' height='5' fill='%231f1c17'/%3E%3Ccircle cx='16' cy='28.5' r='2.6' fill='none' stroke='%23e8590c' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 5 5, pointer;
+  }
+
+  html,
+  body,
+  main,
+  div,
+  span,
+  p,
+  h1,
+  h2,
+  h3,
+  img,
+  svg {
+    cursor: var(--cursor-kunai);
+  }
+
+  a,
+  a *,
+  button,
+  button *,
+  [role="button"],
+  label,
+  summary,
+  select,
+  input[type="range"] {
+    cursor: var(--cursor-kunai-hot);
+  }
+
+  input:not([type="range"]),
+  textarea {
+    cursor: text;
+  }
+}
+
+@utility sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.4s var(--ease-snap);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sweep-bg, var(--color-ink));
+    transform: translateY(101%);
+    transition: transform 0.45s var(--ease-snap);
+  }
+
+  &:hover::before {
+    transform: translateY(0);
+  }
+}
+
+/* Grid items that pop in as a wave, driven by the useWave hook. */
+.wave > li {
+  opacity: 0;
+  transform: translateY(14px) scale(0.7);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wave > li.in {
+  opacity: 1;
+  transform: none;
+}
+
+@utility halftone {
+  background-image: radial-gradient(currentColor 1px, transparent 1.4px);
+  background-size: 7px 7px;
+}
+
+@utility panel-cut {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+
+@utility label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

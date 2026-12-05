@@ -1,0 +1,22 @@
+{
+  "name": "Naruto Shippuden Archive",
+  "short_name": "Naruto Archive",
+  "description": "A free, fan-made Naruto database with characters, jutsu, squads, story arcs and games.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0c0a",
+  "theme_color": "#0d0c0a",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
